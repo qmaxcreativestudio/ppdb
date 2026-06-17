@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - PPDB</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+    <div id="headerContainer"></div>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div id="sidebarContainer"></div>
+
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center mb-4">
+                    <div>
+                        <h1 class="h3 fw-bold text-dark mb-1">Dashboard Ikhtisar</h1>
+                        <p class="text-muted small mb-0">Ringkasan data penerimaan peserta didik baru</p>
+                    </div>
+                </div>
+
+                <div class="row mt-4 g-4">
+                    <!-- Total Pendaftar -->
+                    <!-- Total Pendaftar -->
+                    <div class="col-md-6 col-xl-3">
+                        <div class="card h-100 border-0 rounded-4 shadow-sm hover-lift-modern" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);">
+                            <div class="card-body p-4 text-white">
+                                <h6 class="text-white fw-bold mb-3 text-uppercase opacity-75" style="font-size: 0.75rem; letter-spacing: 1.5px;">TOTAL PENDAFTAR</h6>
+                                <h2 class="mb-0 fw-black text-white" id="statTotal" style="font-size: 3rem; letter-spacing: -1.5px; line-height: 1; text-shadow: 0 4px 10px rgba(0,0,0,0.15);">0</h2>
+                            </div>
+                            <div class="card-footer bg-transparent border-top border-white border-opacity-25 py-3 px-4">
+                                <a href="pendaftar.html" class="text-white text-decoration-none small fw-bold d-flex justify-content-between align-items-center opacity-75 hover-opacity-100 transition-all">
+                                    <span>Lihat Semua Data</span>
+                                    <span>&rarr;</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Menunggu -->
+                    <div class="col-md-6 col-xl-3">
+                        <div class="card h-100 border-0 rounded-4 shadow-sm hover-lift-modern" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+                            <div class="card-body p-4 text-white">
+                                <h6 class="text-white fw-bold mb-3 text-uppercase opacity-75" style="font-size: 0.75rem; letter-spacing: 1.5px;">BERKAS MENUNGGU</h6>
+                                <h2 class="mb-0 fw-black text-white" id="statMenunggu" style="font-size: 3rem; letter-spacing: -1.5px; line-height: 1; text-shadow: 0 4px 10px rgba(0,0,0,0.15);">0</h2>
+                            </div>
+                            <div class="card-footer bg-transparent border-top border-white border-opacity-25 py-3 px-4">
+                                <a href="pendaftar.html" class="text-white text-decoration-none small fw-bold d-flex justify-content-between align-items-center opacity-75 hover-opacity-100 transition-all">
+                                    <span>Verifikasi Sekarang</span>
+                                    <span>&rarr;</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Terverifikasi -->
+                    <div class="col-md-6 col-xl-3">
+                        <div class="card h-100 border-0 rounded-4 shadow-sm hover-lift-modern" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                            <div class="card-body p-4 text-white">
+                                <h6 class="text-white fw-bold mb-3 text-uppercase opacity-75" style="font-size: 0.75rem; letter-spacing: 1.5px;">TERVERIFIKASI</h6>
+                                <h2 class="mb-0 fw-black text-white" id="statDiterima" style="font-size: 3rem; letter-spacing: -1.5px; line-height: 1; text-shadow: 0 4px 10px rgba(0,0,0,0.15);">0</h2>
+                            </div>
+                            <div class="card-footer bg-transparent border-top border-white border-opacity-25 py-3 px-4">
+                                <a href="pendaftar.html" class="text-white text-decoration-none small fw-bold d-flex justify-content-between align-items-center opacity-75 hover-opacity-100 transition-all">
+                                    <span>Lihat Detail</span>
+                                    <span>&rarr;</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ditolak -->
+                    <div class="col-md-6 col-xl-3">
+                        <div class="card h-100 border-0 rounded-4 shadow-sm hover-lift-modern" style="background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);">
+                            <div class="card-body p-4 text-white">
+                                <h6 class="text-white fw-bold mb-3 text-uppercase opacity-75" style="font-size: 0.75rem; letter-spacing: 1.5px;">BERKAS DITOLAK</h6>
+                                <h2 class="mb-0 fw-black text-white" id="statDitolak" style="font-size: 3rem; letter-spacing: -1.5px; line-height: 1; text-shadow: 0 4px 10px rgba(0,0,0,0.15);">0</h2>
+                            </div>
+                            <div class="card-footer bg-transparent border-top border-white border-opacity-25 py-3 px-4">
+                                <span class="text-white small fw-bold d-flex justify-content-between align-items-center opacity-75">
+                                    <span>Perlu Revisi</span>
+                                    <span>&bull;</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-4 g-4">
+                    <div class="col-lg-5">
+                        <div class="card border-0 shadow-sm rounded-4 h-100" style="background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);">
+                            <div class="card-body p-5 d-flex flex-column justify-content-center align-items-center text-center">
+                                <span class="badge bg-success bg-opacity-10 text-success px-4 py-2 rounded-pill mb-4 fw-semibold tracking-wide" style="font-size: 0.85rem; letter-spacing: 1px;">STATUS SELEKSI</span>
+                                
+                                <h5 class="fw-bolder text-secondary mb-2">Total Siswa Diterima</h5>
+                                
+                                <div class="my-3">
+                                    <h1 class="fw-black text-success mb-0" id="statLulus" style="font-size: 5.5rem; letter-spacing: -2px; line-height: 1;">0</h1>
+                                </div>
+                                
+                                <p class="text-muted small px-4 mb-4" style="line-height: 1.6;">
+                                    Calon peserta didik yang telah melewati proses verifikasi dan dinyatakan lulus tahap seleksi akhir.
+                                </p>
+                                
+                                <a href="pendaftar.html" class="btn btn-primary rounded-pill px-5 py-3 shadow-sm fw-medium transition-all" style="letter-spacing: 0.5px;">
+                                    Lihat Data Seleksi <i class="fas fa-arrow-right ms-2"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-7">
+                        <div class="card border-0 shadow-sm rounded-4 h-100">
+                            <div class="card-header bg-white p-4 border-0 d-flex justify-content-between align-items-center">
+                                <h6 class="fw-bold mb-0 text-dark">Pendaftar Terbaru</h6>
+                                <a href="pendaftar.html" class="btn btn-sm btn-outline-primary rounded-pill px-3">Lihat Semua</a>
+                            </div>
+                            <div class="card-body p-0">
+                                <div class="table-responsive">
+                                    <table class="table table-hover mb-0 border-top">
+                                        <thead class="table-light text-muted small">
+                                            <tr>
+                                                <th class="ps-4 fw-medium">Nama Lengkap</th>
+                                                <th class="pe-4 fw-medium text-end">Tanggal Daftar</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="recentList">
+                                            <!-- Data akan diload lewat JS -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/app.js?v=1781421393"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const user = await checkAuth('admin');
+            if (!user) return;
+
+            document.getElementById('headerContainer').outerHTML = renderHeader(user, 'Dashboard Admin');
+            document.getElementById('sidebarContainer').outerHTML = renderSidebarAdmin('dashboard.html');
+
+            const res = await apiGet('admin.php', 'dashboard_stats');
+            if (res.success) {
+                document.getElementById('statTotal').innerText = res.data.total;
+                document.getElementById('statMenunggu').innerText = res.data.menunggu;
+                document.getElementById('statDiterima').innerText = res.data.diterima;
+                document.getElementById('statDitolak').innerText = res.data.ditolak;
+                document.getElementById('statLulus').innerText = res.data.lulus;
+
+                let h = '';
+                if(res.data.recent.length > 0) {
+                    res.data.recent.forEach(r => {
+                        h += `<tr>
+                                <td class="ps-4 fw-medium text-dark">
+                                    <div class="d-flex align-items-center">
+                                        <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 32px; height: 32px; font-size: 0.8rem;">
+                                            <i class="fas fa-user"></i>
+                                        </div>
+                                        ${r.nama_lengkap}
+                                    </div>
+                                </td>
+                                <td class="pe-4 text-end text-muted small align-middle">${r.created_at.split(' ')[0]}</td>
+                              </tr>`;
+                    });
+                } else {
+                    h = `<tr><td colspan="2" class="text-center py-4 text-muted small">Belum ada pendaftar terbaru</td></tr>`;
+                }
+                document.getElementById('recentList').innerHTML = h;
+            }
+        });
+    </script>
+</body>
+</html>

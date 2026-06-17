@@ -1,0 +1,326 @@
+/* ==========================================================================
+   Sistem Desain Premium PPDB SDN CIPEUNDEUY 01
+   ========================================================================== */
+
+/* Mengimpor Font Modern */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+:root {
+    /* Palet Warna Premium (Terinspirasi Modern Web UI) */
+    --primary-color: #2563eb;       /* Royal Blue */
+    --primary-hover: #1d4ed8;       /* Deep Blue */
+    --primary-light: #eff6ff;       /* Soft Blue Background */
+    --secondary-color: #f1f5f9;     /* Slate 100 */
+    --accent-color: #38bdf8;        /* Sky Blue Accent */
+    
+    --success-color: #10b981;       /* Emerald */
+    --success-light: #ecfdf5;       
+    --danger-color: #ef4444;        /* Red */
+    --danger-light: #fef2f2;
+    --warning-color: #f59e0b;       /* Amber */
+    --warning-light: #fffbeb;
+
+    --text-main: #1e293b;           /* Slate 800 - High Contrast text */
+    --text-muted: #64748b;          /* Slate 500 - Secondary text */
+    --bg-main: #f8fafc;             /* Slate 50 - Background */
+    
+    /* Bootstrap overrides */
+    --bs-primary: var(--primary-color);
+    --bs-primary-rgb: 37, 99, 235;
+    --bs-body-font-family: 'Inter', sans-serif;
+    --bs-body-bg: var(--bg-main);
+    --bs-body-color: var(--text-main);
+    --bs-success: var(--success-color);
+    --bs-danger: var(--danger-color);
+}
+
+/* ==========================================================================
+   Typografi & Dasar
+   ========================================================================== */
+body {
+    font-family: var(--bs-body-font-family);
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6, 
+.navbar-brand, .card-title, .fw-bold {
+    font-family: 'Poppins', sans-serif;
+    letter-spacing: -0.02em;
+}
+
+/* ==========================================================================
+   Komponen: Tombol (Buttons)
+   ========================================================================== */
+.btn {
+    font-weight: 500;
+    padding: 0.6rem 1.5rem;
+    border-radius: 0.75rem; /* Lebih membulat */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.btn-primary:hover, .btn-primary:focus {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+}
+
+.btn-outline-primary {
+    border-width: 2px;
+}
+
+.btn-outline-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+}
+
+/* ==========================================================================
+   Komponen: Kartu (Cards) & Efek Kaca (Glass/Soft Shadows)
+   ========================================================================== */
+.card {
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+    border-radius: 1.25rem;
+    background-color: #ffffff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-header {
+    background-color: transparent;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 1.25rem 1.5rem;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+/* Animasi Melayang untuk Kartu Statis (Dashboard) */
+.stat-card {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+}
+
+/* Efek bercahaya saat hover card statis */
+.stat-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 50%; height: 100%;
+    background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+    transform: skewX(-20deg);
+    transition: left 0.7s;
+}
+
+.stat-card:hover::after {
+    left: 150%;
+}
+
+/* ==========================================================================
+   Form Input Premium
+   ========================================================================== */
+.form-control, .form-select {
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid #e2e8f0;
+    background-color: #f8fafc;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: #ffffff;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px var(--primary-light);
+}
+
+.form-label {
+    font-weight: 500;
+    color: var(--text-main);
+    font-size: 0.9rem;
+    margin-bottom: 0.4rem;
+}
+
+/* ==========================================================================
+   Navigasi (Navbar & Sidebar)
+   ========================================================================== */
+.navbar {
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.navbar-brand {
+    font-size: 1.4rem;
+}
+
+/* Sidebar Dashboard */
+.sidebar {
+    background-color: #ffffff;
+    border-right: 1px solid rgba(0, 0, 0, 0.05);
+    min-height: calc(100vh - 56px);
+}
+
+.sidebar-sticky {
+    position: sticky;
+    top: 76px; /* Offset dari navbar */
+    height: calc(100vh - 76px);
+    padding: 1.5rem 1rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.sidebar .nav-link {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 0.8rem 1.2rem;
+    border-radius: 0.75rem;
+    margin-bottom: 0.5rem;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+}
+
+.sidebar .nav-link i {
+    width: 24px;
+    font-size: 1.1rem;
+    margin-right: 12px;
+    color: inherit;
+    transition: transform 0.2s;
+}
+
+.sidebar .nav-link:hover {
+    color: var(--primary-color);
+    background-color: var(--primary-light);
+}
+
+.sidebar .nav-link:hover i {
+    transform: scale(1.1);
+}
+
+.sidebar .nav-link.active {
+    color: var(--primary-color);
+    background-color: var(--primary-light);
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   Badges & Alerts (Estetika Pastel/Soft)
+   ========================================================================== */
+.badge {
+    padding: 0.5em 0.8em;
+    font-weight: 600;
+    border-radius: 2rem; /* Pil bentuk penuh */
+    font-size: 0.8rem;
+    letter-spacing: 0.3px;
+}
+
+/* Kustomisasi Badge Pastel (Bukan warna default yang mencolok) */
+.bg-success { background-color: var(--success-light) !important; color: var(--success-color) !important; border: 1px solid rgba(16, 185, 129, 0.2); }
+.bg-danger { background-color: var(--danger-light) !important; color: var(--danger-color) !important; border: 1px solid rgba(239, 68, 68, 0.2); }
+.bg-warning { background-color: var(--warning-light) !important; color: var(--warning-color) !important; border: 1px solid rgba(245, 158, 11, 0.2); }
+.bg-primary { background-color: var(--primary-light) !important; color: var(--primary-color) !important; border: 1px solid rgba(37, 99, 235, 0.2); }
+.bg-info { background-color: #f0f9ff !important; color: #0284c7 !important; border: 1px solid rgba(2, 132, 199, 0.2); }
+.bg-secondary { background-color: #f1f5f9 !important; color: #475569 !important; border: 1px solid rgba(71, 85, 105, 0.2); }
+
+/* Alerts */
+.alert {
+    border: none;
+    border-radius: 1rem;
+}
+.alert-info { background-color: var(--primary-light); color: #1e3a8a; }
+.alert-success { background-color: var(--success-light); color: #065f46; }
+.alert-danger { background-color: var(--danger-light); color: #991b1b; }
+
+/* ==========================================================================
+   Tabel (Clean Tables)
+   ========================================================================== */
+.table {
+    vertical-align: middle;
+}
+.table th {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    color: var(--text-muted);
+    border-bottom-width: 2px;
+    padding: 1rem;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+}
+.table td {
+    padding: 1rem;
+    color: var(--text-main);
+    border-bottom: 1px solid rgba(0,0,0,0.03);
+}
+.table-hover tbody tr:hover {
+    background-color: rgba(37, 99, 235, 0.02);
+}
+
+/* ==========================================================================
+   Utilitas & Animasi Kustom
+   ========================================================================== */
+/* Hero Section Landing Page */
+.hero-section {
+    background: linear-gradient(135deg, #1e3a8a 0%, var(--primary-color) 50%, #38bdf8 100%);
+    color: white;
+    padding: 140px 0 100px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Latar belakang gelombang di Hero */
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="90" r="50" fill="rgba(255,255,255,0.05)"/><circle cx="90" cy="10" r="40" fill="rgba(255,255,255,0.05)"/></svg>') no-repeat center center;
+    background-size: cover;
+    z-index: 0;
+}
+
+.hero-section .container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Animasi Fade In Up */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+
+/* Wrapper Konten Utama Dashboard */
+main {
+    padding: 1.5rem 2rem 3rem;
+}

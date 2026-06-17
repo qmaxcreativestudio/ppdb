@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isi Formulir - PPDB</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+    <div id="headerContainer"></div>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div id="sidebarContainer"></div>
+
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center mb-4">
+                    <div>
+                        <h1 class="h3 fw-bold text-dark mb-1">Isi Formulir Pendaftaran</h1>
+                        <p class="text-muted small mb-0">Lengkapi data diri dan orang tua dengan benar</p>
+                    </div>
+                </div>
+
+                <div id="alertBox"></div>
+                <div id="formContainer" style="display: none;" class="fade-in-up">
+                    <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden">
+                        <div class="card-header bg-primary text-white p-4 border-bottom-0">
+                            <h5 class="mb-0 fw-bold"><i class="fas fa-file-signature me-2"></i>Formulir Data Calon Peserta Didik Baru</h5>
+                        </div>
+                        <div class="card-body p-5">
+                            <form id="formulirForm" class="needs-validation" novalidate>
+                                
+                                <div class="d-flex align-items-center mb-4 pb-2 border-bottom">
+                                    <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <h5 class="fw-bold text-dark mb-0">A. Biodata Calon Siswa</h5>
+                                </div>
+                                <div class="row g-4 mb-5">
+                                    <div class="col-md-6">
+                                        <label class="form-label text-muted small fw-medium">NIK <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control bg-light border-0 py-2 px-3 rounded-3" name="nik" required placeholder="Nomor Induk Kependudukan">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label text-muted small fw-medium">NISN <span class="text-muted opacity-50">(Opsional)</span></label>
+                                        <input type="text" class="form-control bg-light border-0 py-2 px-3 rounded-3" name="nisn" placeholder="Nomor Induk Siswa Nasional">
+                                    </div>
+                                    <div class="col-md-12">
+                                        <label class="form-label text-muted small fw-medium">Nama Lengkap <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control bg-light border-0 py-2 px-3 rounded-3" name="nama_lengkap" id="namaLengkap" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label text-muted small fw-medium">Tempat Lahir <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control bg-light border-0 py-2 px-3 rounded-3" name="tempat_lahir" required placeholder="Kota kelahiran">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label text-muted small fw-medium">Tanggal Lahir <span class="text-danger">*</span></label>
+                                        <input type="date" class="form-control bg-light border-0 py-2 px-3 rounded-3" name="tanggal_lahir" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label text-muted small fw-medium">Jenis Kelamin <span class="text-danger">*</span></label>
+                                        <select class="form-select bg-light border-0 py-2 px-3 rounded-3" name="jenis_kelamin" required>
+                                            <option value="">-- Pilih --</option>
+                                            <option value="Laki-laki">Laki-laki</option>
+                                            <option value="Perempuan">Perempuan</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label text-muted small fw-medium">Agama <span class="text-danger">*</span></label>
+                                        <select class="form-select bg-light border-0 py-2 px-3 rounded-3" name="agama" required>
+                                            <option value="">-- Pilih --</option>
+                                            <option value="Islam">Islam</option>
+                                            <option value="Kristen">Kristen</option>
+                                            <option value="Katolik">Katolik</option>
+                                            <option value="Hindu">Hindu</option>
+                                            <option value="Buddha">Buddha</option>
+                                            <option value="Konghucu">Konghucu</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label text-muted small fw-medium">Anak Ke- <span class="text-danger">*</span></label>
+                                        <input type="number" class="form-control bg-light border-0 py-2 px-3 rounded-3" name="anak_ke" min="1" required>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label text-muted small fw-medium">Jumlah Saudara <span class="text-danger">*</span></label>
+                                        <input type="number" class="form-control bg-light border-0 py-2 px-3 rounded-3" name="jumlah_saudara" min="0" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label text-muted small fw-medium">Asal TK / PAUD <span class="text-muted opacity-50">(Opsional)</span></label>
+                                        <input type="text" class="form-control bg-light border-0 py-2 px-3 rounded-3" name="asal_tk" placeholder="Nama asal sekolah">
+                                    </div>
+                                </div>
+
+                                <div class="d-flex align-items-center mb-4 pb-2 border-bottom">
+                                    <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <h5 class="fw-bold text-dark mb-0">B. Data Orang Tua / Wali</h5>
+                                </div>
+                                <div class="row g-4 mb-5">
+                                    <div class="col-md-6">
+                                        <label class="form-label text-muted small fw-medium">Nama Ayah <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control bg-light border-0 py-2 px-3 rounded-3" name="nama_ayah" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label text-muted small fw-medium">Pekerjaan Ayah <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control bg-light border-0 py-2 px-3 rounded-3" name="pekerjaan_ayah" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label text-muted small fw-medium">Nama Ibu <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control bg-light border-0 py-2 px-3 rounded-3" name="nama_ibu" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label text-muted small fw-medium">Pekerjaan Ibu <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control bg-light border-0 py-2 px-3 rounded-3" name="pekerjaan_ibu" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label text-muted small fw-medium">Nomor HP/WhatsApp <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control bg-light border-0 py-2 px-3 rounded-3" name="no_hp" required placeholder="Contoh: 08123456789">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label text-muted small fw-medium">Email Orang Tua <span class="text-muted opacity-50">(Opsional)</span></label>
+                                        <input type="email" class="form-control bg-light border-0 py-2 px-3 rounded-3" name="email_orangtua" placeholder="email@contoh.com">
+                                    </div>
+                                </div>
+
+                                <div class="d-flex align-items-center mb-4 pb-2 border-bottom">
+                                    <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                        <i class="fas fa-map-marked-alt"></i>
+                                    </div>
+                                    <h5 class="fw-bold text-dark mb-0">C. Alamat Lengkap</h5>
+                                </div>
+                                <div class="row g-4 mb-4">
+                                    <div class="col-md-12">
+                                        <label class="form-label text-muted small fw-medium">Alamat Jalan / Dusun <span class="text-danger">*</span></label>
+                                        <textarea class="form-control bg-light border-0 py-2 px-3 rounded-3" name="alamat" rows="3" required placeholder="Detail alamat tempat tinggal"></textarea>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label text-muted small fw-medium">RT <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control bg-light border-0 py-2 px-3 rounded-3" name="rt" required>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label text-muted small fw-medium">RW <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control bg-light border-0 py-2 px-3 rounded-3" name="rw" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label text-muted small fw-medium">Desa / Kelurahan <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control bg-light border-0 py-2 px-3 rounded-3" name="desa" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label text-muted small fw-medium">Kecamatan <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control bg-light border-0 py-2 px-3 rounded-3" name="kecamatan" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label text-muted small fw-medium">Kabupaten <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control bg-light border-0 py-2 px-3 rounded-3" name="kabupaten" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label text-muted small fw-medium">Provinsi <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control bg-light border-0 py-2 px-3 rounded-3" name="provinsi" required>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label text-muted small fw-medium">Kode Pos <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control bg-light border-0 py-2 px-3 rounded-3" name="kode_pos" required>
+                                    </div>
+                                </div>
+
+                                <div class="mt-5 d-flex justify-content-end">
+                                    <button type="submit" class="btn btn-primary btn-lg px-5 rounded-pill shadow-sm" id="btnSubmit">
+                                        <i class="fas fa-save me-2"></i>Simpan Formulir
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/app.js?v=1781421393"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const user = await checkAuth('pendaftar');
+            if (!user) return;
+
+            document.getElementById('headerContainer').outerHTML = renderHeader(user, 'Isi Formulir');
+            document.getElementById('sidebarContainer').outerHTML = renderSidebarPendaftar('formulir.html');
+            
+            // Check if already filled
+            const res = await apiGet('pendaftar.php', 'dashboard_stats');
+            document.getElementById('formContainer').style.display = 'block';
+
+            if (res.success && res.pendaftar) {
+                document.getElementById('alertBox').innerHTML = renderAlert('Data formulir Anda telah tersimpan dan tidak dapat diubah lagi. Silakan lanjutkan ke menu <a href="upload.html" class="alert-link">Upload Berkas</a>.', 'info');
+                
+                // Populate data and make it readonly
+                const form = document.getElementById('formulirForm');
+                const fillData = (data) => {
+                    if(!data) return;
+                    for (const [key, value] of Object.entries(data)) {
+                        const input = form.elements[key];
+                        if (input) {
+                            input.value = value;
+                            input.setAttribute('disabled', 'true');
+                        }
+                    }
+                };
+                fillData(res.pendaftar);
+                fillData(res.orang_tua);
+                fillData(res.alamat);
+                
+                document.getElementById('btnSubmit').style.display = 'none';
+            } else {
+                document.getElementById('namaLengkap').value = user.nama;
+            }
+
+            document.getElementById('formulirForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const form = e.target;
+                if (!form.checkValidity()) {
+                    form.classList.add('was-validated');
+                    return;
+                }
+
+                const btn = document.getElementById('btnSubmit');
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Menyimpan...';
+
+                const formData = new FormData(form);
+                const data = Object.fromEntries(formData.entries());
+
+                const resSubmit = await apiCall('pendaftar.php', 'submit_formulir', data);
+                if (resSubmit.success) {
+                    document.getElementById('alertBox').innerHTML = renderAlert('Formulir berhasil disimpan! Silakan memuat ulang halaman atau lanjut ke Upload Berkas.', 'success');
+                    
+                    // Make all inputs readonly after submit
+                    Array.from(form.elements).forEach(el => el.setAttribute('disabled', 'true'));
+                    btn.style.display = 'none';
+                    
+                    window.scrollTo(0,0);
+                } else {
+                    document.getElementById('alertBox').innerHTML = renderAlert(resSubmit.message, 'danger');
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-save me-2"></i>Simpan Formulir';
+                    window.scrollTo(0,0);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

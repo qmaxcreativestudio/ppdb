@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Berkas - PPDB</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+    <div id="headerContainer"></div>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div id="sidebarContainer"></div>
+
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center mb-4">
+                    <div>
+                        <h1 class="h3 fw-bold text-dark mb-1">Unggah Dokumen</h1>
+                        <p class="text-muted small mb-0">Upload berkas persyaratan pendaftaran Anda di bawah ini</p>
+                    </div>
+                </div>
+
+                <div id="alertBox"></div>
+                <div id="statusContainer" style="display: none;" class="fade-in-up"></div>
+
+                <div id="uploadContainer" style="display: none;" class="fade-in-up">
+                    <div class="row g-4 mb-5">
+                        <div class="col-lg-4">
+                            <!-- Ketentuan Card -->
+                            <div class="card border-0 shadow-sm rounded-4 h-100 bg-primary bg-opacity-10 border-primary border-opacity-25">
+                                <div class="card-body p-4">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                            <i class="fas fa-info-circle"></i>
+                                        </div>
+                                        <h5 class="fw-bold text-primary mb-0">Ketentuan</h5>
+                                    </div>
+                                    <ul class="text-muted small ps-3 mb-0 lh-lg">
+                                        <li>Format file <strong class="text-dark">Akta Lahir</strong> & <strong class="text-dark">KK</strong>: PDF, JPG, JPEG, PNG</li>
+                                        <li>Format file <strong class="text-dark">Foto</strong>: JPG, JPEG, PNG</li>
+                                        <li>Ukuran maksimal setiap file: <strong class="text-dark">2 MB</strong></li>
+                                        <li>Pastikan dokumen terlihat jelas, tidak terpotong, dan dapat dibaca dengan baik.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-8">
+                            <div class="card border-0 shadow-sm rounded-4 mb-4">
+                                <div class="card-header bg-white p-4 border-bottom-0">
+                                    <h5 class="mb-0 fw-bold text-dark"><i class="fas fa-cloud-upload-alt text-primary me-2"></i>Form Upload Berkas</h5>
+                                </div>
+                                <div class="card-body px-4 pb-4 pt-0">
+                                    <form id="uploadForm">
+                                        <!-- Akta Kelahiran -->
+                                        <div class="mb-4">
+                                            <label for="akta_lahir" class="form-label text-dark fw-semibold d-flex align-items-center">
+                                                <span class="bg-light text-primary rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 28px; height: 28px; font-size: 0.8rem;">1</span>
+                                                Akta Kelahiran <span class="text-danger ms-1">*</span>
+                                            </label>
+                                            <input class="form-control bg-light border-0 py-2 px-3 rounded-3" type="file" id="akta_lahir" name="akta_lahir" accept=".pdf,.jpg,.jpeg,.png" required>
+                                        </div>
+
+                                        <!-- Kartu Keluarga -->
+                                        <div class="mb-4">
+                                            <label for="kartu_keluarga" class="form-label text-dark fw-semibold d-flex align-items-center">
+                                                <span class="bg-light text-primary rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 28px; height: 28px; font-size: 0.8rem;">2</span>
+                                                Kartu Keluarga <span class="text-danger ms-1">*</span>
+                                            </label>
+                                            <input class="form-control bg-light border-0 py-2 px-3 rounded-3" type="file" id="kartu_keluarga" name="kartu_keluarga" accept=".pdf,.jpg,.jpeg,.png" required>
+                                        </div>
+
+                                        <!-- Pas Foto -->
+                                        <div class="mb-4">
+                                            <label for="foto" class="form-label text-dark fw-semibold d-flex align-items-center">
+                                                <span class="bg-light text-primary rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 28px; height: 28px; font-size: 0.8rem;">3</span>
+                                                Pas Foto Terbaru (Warna) <span class="text-danger ms-1">*</span>
+                                            </label>
+                                            <input class="form-control bg-light border-0 py-2 px-3 rounded-3" type="file" id="foto" name="foto" accept=".jpg,.jpeg,.png" required>
+                                        </div>
+
+                                        <div class="mt-4 pt-3 border-top d-flex justify-content-end">
+                                            <button type="submit" class="btn btn-primary btn-lg px-5 rounded-pill shadow-sm" id="btnSubmit">
+                                                <i class="fas fa-upload me-2"></i>Upload Berkas
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/app.js?v=1781421393"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const user = await checkAuth('pendaftar');
+            if (!user) return;
+
+            document.getElementById('headerContainer').outerHTML = renderHeader(user, 'Upload Berkas');
+            document.getElementById('sidebarContainer').outerHTML = renderSidebarPendaftar('upload.html');
+
+            const res = await apiGet('pendaftar.php', 'dashboard_stats');
+            if (res.success) {
+                if (!res.pendaftar) {
+                    document.getElementById('alertBox').innerHTML = renderAlert('Silakan lengkapi formulir pendaftaran terlebih dahulu sebelum mengunggah berkas.', 'warning');
+                } else if (res.berkas) {
+                    const b = res.berkas;
+                    let statusHtml = '';
+                    let statusColor = '';
+                    
+                    if (b.status_verifikasi === 'Menunggu') {
+                        statusColor = 'info';
+                        statusHtml = `<div class="d-inline-flex align-items-center justify-content-center bg-info bg-opacity-10 text-info rounded-circle mb-3" style="width: 80px; height: 80px;"><i class="fas fa-clock fs-1"></i></div><h4 class="fw-bold text-info mb-0">Menunggu Verifikasi</h4><p class="text-muted small mt-2">Berkas Anda telah diterima dan sedang dalam antrean pemeriksaan oleh panitia PPDB.</p>`;
+                    } else if (b.status_verifikasi === 'Terverifikasi') {
+                        statusColor = 'success';
+                        statusHtml = `<div class="d-inline-flex align-items-center justify-content-center bg-success bg-opacity-10 text-success rounded-circle mb-3" style="width: 80px; height: 80px;"><i class="fas fa-check-double fs-1"></i></div><h4 class="fw-bold text-success mb-0">Berkas Terverifikasi</h4><p class="text-muted small mt-2">Dokumen persyaratan Anda dinyatakan valid dan lengkap.</p>`;
+                    } else if (b.status_verifikasi === 'Ditolak') {
+                        statusColor = 'danger';
+                        statusHtml = `<div class="d-inline-flex align-items-center justify-content-center bg-danger bg-opacity-10 text-danger rounded-circle mb-3" style="width: 80px; height: 80px;"><i class="fas fa-times-circle fs-1"></i></div><h4 class="fw-bold text-danger mb-0">Berkas Ditolak</h4><p class="text-danger opacity-75 small mt-2">Silakan hubungi admin jika ingin melakukan perbaikan berkas.</p>`;
+                    }
+
+                    let alertCatatan = '';
+                    if (b.status_verifikasi === 'Ditolak' && b.catatan_admin) {
+                        alertCatatan = `<div class="alert alert-danger border-0 border-start border-4 border-danger shadow-sm rounded-3 mt-4">
+                            <div class="d-flex">
+                                <div class="me-3 fs-4"><i class="fas fa-exclamation-triangle"></i></div>
+                                <div>
+                                    <h6 class="alert-heading fw-bold mb-1">Catatan Penolakan dari Admin:</h6>
+                                    <p class="mb-0 text-dark small">${b.catatan_admin}</p>
+                                </div>
+                            </div>
+                        </div>`;
+                    } else if (b.status_verifikasi === 'Terverifikasi') {
+                        alertCatatan = `<div class="alert alert-success border-0 border-start border-4 border-success shadow-sm rounded-3 mt-4">
+                            <div class="d-flex align-items-center">
+                                <div class="me-3 fs-4"><i class="fas fa-info-circle"></i></div>
+                                <p class="mb-0 text-dark small">Berkas Anda telah selesai diverifikasi. Silakan pantau secara berkala menu <strong>Pengumuman</strong> untuk mengetahui hasil seleksi kelulusan.</p>
+                            </div>
+                        </div>`;
+                    }
+
+                    document.getElementById('statusContainer').innerHTML = `
+                    <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden position-relative">
+                        <div class="position-absolute top-0 start-0 w-100 bg-${statusColor}" style="height: 4px;"></div>
+                        <div class="card-header bg-white p-4 border-bottom-0">
+                            <h5 class="mb-0 text-dark fw-bold"><i class="fas fa-clipboard-check text-primary me-2"></i>Status Dokumen Persyaratan</h5>
+                        </div>
+                        <div class="card-body px-4 pb-5 pt-0">
+                            <div class="row align-items-center">
+                                <div class="col-md-4 text-center mb-4 mb-md-0 p-4 border-end-md">
+                                    ${statusHtml}
+                                </div>
+                                <div class="col-md-8 ps-md-5">
+                                    <h6 class="fw-bold text-dark mb-3">Detail Berkas Anda:</h6>
+                                    <div class="bg-light rounded-4 p-4 border">
+                                        <table class="table table-borderless table-sm mb-0 align-middle">
+                                            <tr>
+                                                <td width="40%" class="text-muted"><i class="far fa-calendar-alt me-2"></i>Tanggal Upload</td>
+                                                <td class="fw-medium text-dark">: ${b.upload_date}</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-muted"><i class="far fa-file-pdf me-2 text-danger"></i>Akta Kelahiran</td>
+                                                <td>: <a href="../uploads/${b.akta_lahir}" target="_blank" class="badge bg-primary bg-opacity-10 text-primary text-decoration-none rounded-pill px-3 py-2 fw-normal"><i class="fas fa-external-link-alt me-1"></i> Lihat Dokumen</a></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-muted"><i class="far fa-file-pdf me-2 text-primary"></i>Kartu Keluarga</td>
+                                                <td>: <a href="../uploads/${b.kartu_keluarga}" target="_blank" class="badge bg-primary bg-opacity-10 text-primary text-decoration-none rounded-pill px-3 py-2 fw-normal"><i class="fas fa-external-link-alt me-1"></i> Lihat Dokumen</a></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-muted"><i class="far fa-image me-2 text-success"></i>Pas Foto</td>
+                                                <td>: <a href="../uploads/${b.foto}" target="_blank" class="badge bg-primary bg-opacity-10 text-primary text-decoration-none rounded-pill px-3 py-2 fw-normal"><i class="fas fa-external-link-alt me-1"></i> Lihat Dokumen</a></td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                    ${alertCatatan}
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+                    document.getElementById('statusContainer').style.display = 'block';
+                } else {
+                    document.getElementById('uploadContainer').style.display = 'flex';
+                }
+            }
+
+            document.getElementById('uploadForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const btn = document.getElementById('btnSubmit');
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Mengupload...';
+
+                const formData = new FormData(e.target);
+                const resUpload = await apiCall('pendaftar.php', 'upload_berkas', formData, true);
+                
+                if (resUpload.success) {
+                    document.getElementById('uploadContainer').style.display = 'none';
+                    document.getElementById('alertBox').innerHTML = renderAlert('Berkas berhasil diupload! Silakan memuat ulang halaman untuk melihat status.', 'success');
+                    window.scrollTo(0,0);
+                } else {
+                    document.getElementById('alertBox').innerHTML = renderAlert(resUpload.message, 'danger');
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-upload me-2"></i>Upload Berkas';
+                    window.scrollTo(0,0);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

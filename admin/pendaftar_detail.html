@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Pendaftar - Admin PPDB</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <div id="headerContainer"></div>
+    <div class="container-fluid">
+        <div class="row">
+            <div id="sidebarContainer"></div>
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center mb-4">
+                    <div>
+                        <h1 class="h3 fw-bold text-dark mb-1">Kelola Pendaftar: <span id="namaTitle" class="text-primary"></span></h1>
+                        <p class="text-muted small mb-0">Verifikasi dokumen dan tentukan hasil seleksi siswa</p>
+                    </div>
+                    <a href="pendaftar.html" class="btn btn-outline-secondary rounded-pill px-4 shadow-sm"><i class="fas fa-arrow-left me-2"></i> Kembali ke Daftar</a>
+                </div>
+
+                <div id="alertBox"></div>
+                
+                <div id="contentContainer" class="row mb-5 g-4" style="display:none;">
+                    <!-- LEFT COLUMN: Biodata, Orang Tua, Alamat -->
+                    <div class="col-lg-7 col-md-12">
+                        <!-- Biodata Siswa -->
+                        <div class="card border-0 shadow-sm rounded-4 mb-4">
+                            <div class="card-header bg-white p-4 border-bottom-0 d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0 fw-bold text-dark"><i class="fas fa-user-graduate text-primary me-2"></i>Biodata Siswa</h5>
+                                <button class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="toggleEdit()"><i class="fas fa-edit me-1"></i> Edit Data</button>
+                            </div>
+                            <div class="card-body px-4 pb-4 pt-0" id="bioView"></div>
+                        </div>
+
+                        <!-- Data Orang Tua -->
+                        <div class="card border-0 shadow-sm rounded-4 mb-4">
+                            <div class="card-header bg-white p-4 border-bottom-0">
+                                <h5 class="mb-0 fw-bold text-dark"><i class="fas fa-users text-primary me-2"></i>Data Orang Tua / Wali</h5>
+                            </div>
+                            <div class="card-body px-4 pb-4 pt-0" id="ortuView"></div>
+                        </div>
+
+                        <!-- Data Alamat -->
+                        <div class="card border-0 shadow-sm rounded-4 mb-4">
+                            <div class="card-header bg-white p-4 border-bottom-0">
+                                <h5 class="mb-0 fw-bold text-dark"><i class="fas fa-map-marked-alt text-primary me-2"></i>Data Alamat</h5>
+                            </div>
+                            <div class="card-body px-4 pb-4 pt-0" id="alamatView"></div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT COLUMN: Verifikasi Berkas & Hasil Seleksi -->
+                    <div class="col-lg-5 col-md-12">
+                        <!-- Dokumen Persyaratan -->
+                        <div class="card border-0 shadow-sm rounded-4 mb-4">
+                            <div class="card-header bg-white p-4 border-bottom-0">
+                                <h5 class="mb-0 fw-bold text-dark"><i class="fas fa-folder-open text-primary me-2"></i>Berkas Unggahan</h5>
+                            </div>
+                            <div class="card-body px-4 pb-4 pt-0">
+                                <div id="berkasContainer"></div>
+                            </div>
+                        </div>
+
+                        <!-- Panel Verifikasi Berkas -->
+                        <div class="card border-0 shadow-sm rounded-4 mb-4 position-relative overflow-hidden" id="verifikasiCard">
+                            <div class="position-absolute top-0 start-0 w-100 bg-warning" style="height: 4px;"></div>
+                            <div class="card-header bg-white p-4 border-bottom-0">
+                                <h5 class="mb-0 fw-bold text-dark"><i class="fas fa-check-double text-warning me-2"></i>Verifikasi Berkas</h5>
+                            </div>
+                            <div class="card-body px-4 pb-4 pt-0">
+                                <form id="verifikasiForm">
+                                    <input type="hidden" id="id_berkas" name="id_berkas">
+                                    <div class="mb-4">
+                                        <label class="form-label text-muted small fw-semibold text-uppercase tracking-wide">Status Verifikasi Berkas</label>
+                                        <select name="status_verifikasi" class="form-select bg-light border-0" id="statusVerifikasi" required>
+                                            <option value="Menunggu">Menunggu</option>
+                                            <option value="Terverifikasi">Terverifikasi</option>
+                                            <option value="Ditolak">Ditolak</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-4" id="catatanDiv" style="display:none;">
+                                        <label class="form-label text-danger small fw-semibold text-uppercase tracking-wide">Catatan Penolakan *</label>
+                                        <textarea name="catatan_admin" id="catatan_admin" class="form-control bg-danger bg-opacity-10 border-danger border-opacity-25" rows="3" placeholder="Masukkan alasan berkas ditolak..."></textarea>
+                                        <small class="text-danger mt-1 d-block opacity-75">Wajib diisi jika status berkas Ditolak.</small>
+                                    </div>
+                                    <button type="submit" class="btn btn-warning w-100 fw-bold rounded-pill text-dark shadow-sm"><i class="fas fa-save me-2"></i>Simpan Verifikasi</button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Panel Kelulusan / Seleksi -->
+                        <div class="card border-0 shadow-sm rounded-4 mb-4 position-relative overflow-hidden" id="seleksiCard">
+                            <div class="position-absolute top-0 start-0 w-100 bg-success" style="height: 4px;"></div>
+                            <div class="card-header bg-white p-4 border-bottom-0">
+                                <h5 class="mb-0 fw-bold text-dark"><i class="fas fa-graduation-cap text-success me-2"></i>Hasil Seleksi PPDB</h5>
+                            </div>
+                            <div class="card-body px-4 pb-4 pt-0">
+                                <form id="hasilForm">
+                                    <input type="hidden" id="id_pendaftar_hasil" name="id_pendaftar">
+                                    <div class="mb-4">
+                                        <label class="form-label text-muted small fw-semibold text-uppercase tracking-wide">Status Kelulusan</label>
+                                        <select name="status" class="form-select bg-light border-0" id="status" required>
+                                            <option value="Menunggu">Menunggu</option>
+                                            <option value="Lulus">Lulus (Diterima)</option>
+                                            <option value="Tidak Lulus">Tidak Lulus (Tidak Diterima)</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label class="form-label text-muted small fw-semibold text-uppercase tracking-wide">Keterangan Daftar Ulang</label>
+                                        <textarea name="keterangan" id="keterangan" class="form-control bg-light border-0" rows="3" placeholder="Contoh: Silakan lakukan daftar ulang dengan membawa berkas fisik..."></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-success w-100 fw-bold rounded-pill shadow-sm"><i class="fas fa-save me-2"></i>Simpan Hasil Seleksi</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Edit (Hidden by Default) -->
+                <div id="editContainer" style="display:none;" class="mb-5 fade-in-up">
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 48px; height: 48px;">
+                            <i class="fas fa-user-edit fs-5"></i>
+                        </div>
+                        <h4 class="fw-bold text-dark mb-0">Edit Data Pendaftar</h4>
+                    </div>
+                    <form id="editForm">
+                        <input type="hidden" id="id_pendaftar" name="id_pendaftar">
+                        <div class="card border-0 shadow-sm rounded-4 mb-4">
+                            <div class="card-header fw-bold bg-white p-4 border-bottom-0 text-primary">A. Biodata</div>
+                            <div class="card-body px-4 pb-4 pt-0 row g-3">
+                                <div class="col-md-6"><label class="form-label text-muted small">NIK</label><input type="text" name="nik" id="nik" class="form-control bg-light"></div>
+                                <div class="col-md-6"><label class="form-label text-muted small">NISN</label><input type="text" name="nisn" id="nisn" class="form-control bg-light"></div>
+                                <div class="col-md-12"><label class="form-label text-muted small">Nama Lengkap</label><input type="text" name="nama_lengkap" id="nama_lengkap" class="form-control bg-light"></div>
+                                <div class="col-md-6"><label class="form-label text-muted small">Tempat Lahir</label><input type="text" name="tempat_lahir" id="tempat_lahir" class="form-control bg-light"></div>
+                                <div class="col-md-6"><label class="form-label text-muted small">Tanggal Lahir</label><input type="date" name="tanggal_lahir" id="tanggal_lahir" class="form-control bg-light"></div>
+                                <div class="col-md-6"><label class="form-label text-muted small">Jenis Kelamin</label>
+                                    <select name="jenis_kelamin" id="jenis_kelamin" class="form-select bg-light">
+                                        <option value="Laki-laki">Laki-laki</option><option value="Perempuan">Perempuan</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6"><label class="form-label text-muted small">Agama</label><input type="text" name="agama" id="agama" class="form-control bg-light"></div>
+                                <div class="col-md-4"><label class="form-label text-muted small">Anak Ke</label><input type="number" name="anak_ke" id="anak_ke" class="form-control bg-light"></div>
+                                <div class="col-md-4"><label class="form-label text-muted small">Jumlah Saudara</label><input type="number" name="jumlah_saudara" id="jumlah_saudara" class="form-control bg-light"></div>
+                                <div class="col-md-4"><label class="form-label text-muted small">Asal TK</label><input type="text" name="asal_tk" id="asal_tk" class="form-control bg-light"></div>
+                            </div>
+                        </div>
+                        <div class="card border-0 shadow-sm rounded-4 mb-4">
+                            <div class="card-header fw-bold bg-white p-4 border-bottom-0 text-primary">B. Orang Tua</div>
+                            <div class="card-body px-4 pb-4 pt-0 row g-3">
+                                <div class="col-md-6"><label class="form-label text-muted small">Nama Ayah</label><input type="text" name="nama_ayah" id="nama_ayah" class="form-control bg-light"></div>
+                                <div class="col-md-6"><label class="form-label text-muted small">Pekerjaan Ayah</label><input type="text" name="pekerjaan_ayah" id="pekerjaan_ayah" class="form-control bg-light"></div>
+                                <div class="col-md-6"><label class="form-label text-muted small">Nama Ibu</label><input type="text" name="nama_ibu" id="nama_ibu" class="form-control bg-light"></div>
+                                <div class="col-md-6"><label class="form-label text-muted small">Pekerjaan Ibu</label><input type="text" name="pekerjaan_ibu" id="pekerjaan_ibu" class="form-control bg-light"></div>
+                                <div class="col-md-6"><label class="form-label text-muted small">No HP</label><input type="text" name="no_hp" id="no_hp" class="form-control bg-light"></div>
+                                <div class="col-md-6"><label class="form-label text-muted small">Email</label><input type="text" name="email_orangtua" id="email_orangtua" class="form-control bg-light"></div>
+                            </div>
+                        </div>
+                        <div class="card border-0 shadow-sm rounded-4 mb-4">
+                            <div class="card-header fw-bold bg-white p-4 border-bottom-0 text-primary">C. Alamat</div>
+                            <div class="card-body px-4 pb-4 pt-0 row g-3">
+                                <div class="col-12"><label class="form-label text-muted small">Alamat</label><input type="text" name="alamat" id="alamat" class="form-control bg-light"></div>
+                                <div class="col-md-3"><label class="form-label text-muted small">RT</label><input type="text" name="rt" id="rt" class="form-control bg-light"></div>
+                                <div class="col-md-3"><label class="form-label text-muted small">RW</label><input type="text" name="rw" id="rw" class="form-control bg-light"></div>
+                                <div class="col-md-6"><label class="form-label text-muted small">Desa</label><input type="text" name="desa" id="desa" class="form-control bg-light"></div>
+                                <div class="col-md-4"><label class="form-label text-muted small">Kecamatan</label><input type="text" name="kecamatan" id="kecamatan" class="form-control bg-light"></div>
+                                <div class="col-md-4"><label class="form-label text-muted small">Kabupaten</label><input type="text" name="kabupaten" id="kabupaten" class="form-control bg-light"></div>
+                                <div class="col-md-4"><label class="form-label text-muted small">Provinsi</label><input type="text" name="provinsi" id="provinsi" class="form-control bg-light"></div>
+                                <div class="col-md-4"><label class="form-label text-muted small">Kode Pos</label><input type="text" name="kode_pos" id="kode_pos" class="form-control bg-light"></div>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary px-5 rounded-pill shadow-sm" id="btnSave"><i class="fas fa-save me-2"></i>Simpan Perubahan</button>
+                            <button type="button" class="btn btn-outline-secondary px-4 rounded-pill" onclick="toggleEdit()">Batal</button>
+                        </div>
+                    </form>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/app.js?v=1781421393"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const pendaftarId = urlParams.get('id');
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const user = await checkAuth('admin');
+            if (!user) return;
+            document.getElementById('headerContainer').outerHTML = renderHeader(user, 'Detail Pendaftar');
+            document.getElementById('sidebarContainer').outerHTML = renderSidebarAdmin('pendaftar.html');
+            if(!pendaftarId) { window.location.href='pendaftar.html'; return; }
+            loadData();
+
+            // Toggle Catatan Admin on Ditolak
+            document.getElementById('statusVerifikasi').addEventListener('change', (e) => {
+                const catatanDiv = document.getElementById('catatanDiv');
+                if (e.target.value === 'Ditolak') {
+                    catatanDiv.style.display = 'block';
+                    document.getElementById('catatan_admin').setAttribute('required', 'true');
+                } else {
+                    catatanDiv.style.display = 'none';
+                    document.getElementById('catatan_admin').removeAttribute('required');
+                }
+            });
+
+            // Submit Verifikasi Form
+            document.getElementById('verifikasiForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const btn = e.target.querySelector('button');
+                const orig = btn.innerHTML;
+                btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Menyimpan...';
+
+                const id_berkas = document.getElementById('id_berkas').value;
+                const status_verifikasi = document.getElementById('statusVerifikasi').value;
+                const catatan_admin = document.getElementById('catatan_admin').value;
+
+                if (status_verifikasi === 'Ditolak' && !catatan_admin.trim()) {
+                    alert('Catatan penolakan wajib diisi jika berkas ditolak!');
+                    btn.disabled = false; btn.innerHTML = orig;
+                    return;
+                }
+
+                const res = await apiCall('admin.php', 'verifikasi_berkas', {
+                    id_berkas,
+                    status_verifikasi,
+                    catatan_admin
+                });
+
+                if (res.success) {
+                    document.getElementById('alertBox').innerHTML = renderAlert('Verifikasi berkas berhasil disimpan!', 'success');
+                    loadData();
+                    window.scrollTo(0,0);
+                } else {
+                    document.getElementById('alertBox').innerHTML = renderAlert('Gagal menyimpan verifikasi.', 'danger');
+                }
+                btn.disabled = false; btn.innerHTML = orig;
+            });
+
+            // Submit Hasil Seleksi Form
+            document.getElementById('hasilForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const btn = e.target.querySelector('button');
+                const orig = btn.innerHTML;
+                btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Menyimpan...';
+
+                const fd = new FormData(e.target);
+                const res = await apiCall('admin.php', 'save_hasil', Object.fromEntries(fd.entries()));
+
+                if (res.success) {
+                    document.getElementById('alertBox').innerHTML = renderAlert('Hasil seleksi PPDB berhasil disimpan!', 'success');
+                    loadData();
+                    window.scrollTo(0,0);
+                } else {
+                    document.getElementById('alertBox').innerHTML = renderAlert('Gagal menyimpan hasil seleksi.', 'danger');
+                }
+                btn.disabled = false; btn.innerHTML = orig;
+            });
+
+            // Submit Edit Form
+            document.getElementById('editForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const btn = document.getElementById('btnSave');
+                const orig = btn.innerHTML;
+                btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Menyimpan...';
+
+                const fd = new FormData(e.target);
+                const data = Object.fromEntries(fd.entries());
+                const res = await apiCall('admin.php', 'update_pendaftar', data);
+                if(res.success) {
+                    toggleEdit();
+                    loadData();
+                    document.getElementById('alertBox').innerHTML = renderAlert('Data biodata berhasil diperbarui!', 'success');
+                    window.scrollTo(0,0);
+                } else {
+                    document.getElementById('alertBox').innerHTML = renderAlert(res.message, 'danger');
+                }
+                btn.disabled = false; btn.innerHTML = orig;
+            });
+        });
+
+        async function loadData() {
+            const res = await apiGet('admin.php', 'get_pendaftar_detail', `&id=${pendaftarId}`);
+            if(res.success && res.data.pendaftar) {
+                const d = res.data;
+                const p = d.pendaftar;
+                document.getElementById('contentContainer').style.display = 'flex';
+                document.getElementById('namaTitle').innerText = p.nama_lengkap;
+                
+                // Populate View
+                document.getElementById('bioView').innerHTML = `
+                    <table class="table table-borderless table-sm mb-0 align-middle">
+                        <tr><td width="35%" class="text-muted">NISN</td><td class="fw-medium text-dark">: ${p.nisn||'-'}</td></tr>
+                        <tr><td class="text-muted">NIK</td><td class="fw-medium text-dark">: ${p.nik}</td></tr>
+                        <tr><td class="text-muted">Nama Lengkap</td><td class="fw-medium text-dark">: ${p.nama_lengkap}</td></tr>
+                        <tr><td class="text-muted">Jenis Kelamin</td><td class="fw-medium text-dark">: ${p.jenis_kelamin}</td></tr>
+                        <tr><td class="text-muted">TTL</td><td class="fw-medium text-dark">: ${p.tempat_lahir}, ${p.tanggal_lahir}</td></tr>
+                        <tr><td class="text-muted">Agama</td><td class="fw-medium text-dark">: ${p.agama}</td></tr>
+                        <tr><td class="text-muted">Anak Ke</td><td class="fw-medium text-dark">: ${p.anak_ke} dari ${p.jumlah_saudara} saudara</td></tr>
+                        <tr><td class="text-muted">Asal TK</td><td class="fw-medium text-dark">: ${p.asal_tk||'-'}</td></tr>
+                    </table>`;
+
+                if(d.orang_tua) {
+                    const o = d.orang_tua;
+                    document.getElementById('ortuView').innerHTML = `
+                        <table class="table table-borderless table-sm mb-0 align-middle">
+                            <tr><td width="35%" class="text-muted">Nama Ayah</td><td class="fw-medium text-dark">: ${o.nama_ayah} <span class="badge bg-light text-muted fw-normal ms-1 border">${o.pekerjaan_ayah}</span></td></tr>
+                            <tr><td class="text-muted">Nama Ibu</td><td class="fw-medium text-dark">: ${o.nama_ibu} <span class="badge bg-light text-muted fw-normal ms-1 border">${o.pekerjaan_ibu}</span></td></tr>
+                            <tr><td class="text-muted">No HP (WA)</td><td>: <a href="https://wa.me/${o.no_hp.replace(/[^0-9]/g, '')}" target="_blank" class="text-decoration-none fw-medium text-success hover-opacity-75"><i class="fab fa-whatsapp me-1"></i> ${o.no_hp}</a></td></tr>
+                            <tr><td class="text-muted">Email Orang Tua</td><td class="fw-medium text-dark">: ${o.email_orangtua||'-'}</td></tr>
+                        </table>`;
+                } else {
+                    document.getElementById('ortuView').innerHTML = `<p class="text-muted small"><i class="fas fa-info-circle me-1"></i> Data orang tua belum diisi oleh pendaftar.</p>`;
+                }
+
+                if(d.alamat) {
+                    const a = d.alamat;
+                    document.getElementById('alamatView').innerHTML = `
+                        <table class="table table-borderless table-sm mb-0 align-middle">
+                            <tr><td width="35%" class="text-muted">Alamat Lengkap</td><td class="fw-medium text-dark">: ${a.alamat}</td></tr>
+                            <tr><td class="text-muted">RT / RW</td><td class="fw-medium text-dark">: RT ${a.rt} / RW ${a.rw}</td></tr>
+                            <tr><td class="text-muted">Desa/Kelurahan</td><td class="fw-medium text-dark">: ${a.desa}</td></tr>
+                            <tr><td class="text-muted">Kecamatan</td><td class="fw-medium text-dark">: ${a.kecamatan}</td></tr>
+                            <tr><td class="text-muted">Kab/Kota</td><td class="fw-medium text-dark">: ${a.kabupaten}</td></tr>
+                            <tr><td class="text-muted">Provinsi / Pos</td><td class="fw-medium text-dark">: ${a.provinsi} / ${a.kode_pos}</td></tr>
+                        </table>`;
+                } else {
+                    document.getElementById('alamatView').innerHTML = `<p class="text-muted small"><i class="fas fa-info-circle me-1"></i> Data alamat belum diisi oleh pendaftar.</p>`;
+                }
+
+                // Populate Berkas section
+                if(d.berkas) {
+                    const b = d.berkas;
+                    let badge = b.status_verifikasi === 'Terverifikasi' ? 'bg-success' : (b.status_verifikasi === 'Ditolak' ? 'bg-danger' : 'bg-warning');
+                    document.getElementById('berkasContainer').innerHTML = `
+                        <div class="d-flex justify-content-between align-items-center mb-4 bg-light p-3 rounded-3 border">
+                            <span class="text-muted small fw-semibold text-uppercase tracking-wide">Status Berkas: </span>
+                            <span class="badge ${badge} fs-6 px-3 py-2 rounded-pill">${b.status_verifikasi}</span>
+                        </div>
+                        <div class="list-group list-group-flush rounded-3 border overflow-hidden">
+                            <a href="../uploads/${b.akta_lahir}" target="_blank" class="list-group-item list-group-item-action p-3 d-flex justify-content-between align-items-center">
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-danger bg-opacity-10 text-danger rounded p-2 me-3"><i class="far fa-file-pdf fs-5"></i></div>
+                                    <span class="fw-medium text-dark">Akta Kelahiran</span>
+                                </div>
+                                <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-3 py-2"><i class="fas fa-external-link-alt me-1"></i> Buka</span>
+                            </a>
+                            <a href="../uploads/${b.kartu_keluarga}" target="_blank" class="list-group-item list-group-item-action p-3 d-flex justify-content-between align-items-center">
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-primary bg-opacity-10 text-primary rounded p-2 me-3"><i class="far fa-file-pdf fs-5"></i></div>
+                                    <span class="fw-medium text-dark">Kartu Keluarga</span>
+                                </div>
+                                <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-3 py-2"><i class="fas fa-external-link-alt me-1"></i> Buka</span>
+                            </a>
+                            <a href="../uploads/${b.foto}" target="_blank" class="list-group-item list-group-item-action p-3 d-flex justify-content-between align-items-center">
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-success bg-opacity-10 text-success rounded p-2 me-3"><i class="far fa-image fs-5"></i></div>
+                                    <span class="fw-medium text-dark">Pas Foto</span>
+                                </div>
+                                <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-3 py-2"><i class="fas fa-external-link-alt me-1"></i> Buka</span>
+                            </a>
+                        </div>
+                    `;
+
+                    // Populate Verifikasi Form
+                    document.getElementById('id_berkas').value = b.id_berkas;
+                    document.getElementById('statusVerifikasi').value = b.status_verifikasi;
+                    document.getElementById('catatan_admin').value = b.catatan_admin || '';
+                    if(b.status_verifikasi === 'Ditolak') {
+                        document.getElementById('catatanDiv').style.display = 'block';
+                        document.getElementById('catatan_admin').setAttribute('required', 'true');
+                    } else {
+                        document.getElementById('catatanDiv').style.display = 'none';
+                        document.getElementById('catatan_admin').removeAttribute('required');
+                    }
+                    
+                    // Show verifikasi card
+                    document.getElementById('verifikasiCard').style.display = 'block';
+                } else {
+                    document.getElementById('berkasContainer').innerHTML = `
+                        <div class="text-center py-4">
+                            <div class="display-4 text-muted opacity-25 mb-3"><i class="fas fa-file-upload"></i></div>
+                            <p class="text-muted small mb-0">Pendaftar belum mengunggah dokumen persyaratan.</p>
+                        </div>
+                    `;
+                    document.getElementById('verifikasiCard').style.display = 'none';
+                }
+
+                // Populate Hasil Seleksi Form
+                document.getElementById('id_pendaftar_hasil').value = p.id_pendaftar;
+                if(d.hasil) {
+                    document.getElementById('status').value = d.hasil.status || 'Menunggu';
+                    document.getElementById('keterangan').value = d.hasil.keterangan || '';
+                } else {
+                    document.getElementById('status').value = 'Menunggu';
+                    document.getElementById('keterangan').value = '';
+                }
+
+                // Populate Edit Form inputs
+                document.getElementById('id_pendaftar').value = p.id_pendaftar;
+                for(let k in p) if(document.getElementById(k)) document.getElementById(k).value = p[k];
+                if(d.orang_tua) for(let k in d.orang_tua) if(document.getElementById(k)) document.getElementById(k).value = d.orang_tua[k];
+                if(d.alamat) for(let k in d.alamat) if(document.getElementById(k)) document.getElementById(k).value = d.alamat[k];
+
+            } else {
+                document.getElementById('alertBox').innerHTML = renderAlert('Data pendaftar tidak ditemukan', 'danger');
+            }
+        }
+
+        function toggleEdit() {
+            const e = document.getElementById('editContainer');
+            e.style.display = e.style.display === 'none' ? 'block' : 'none';
+            if (e.style.display === 'block') {
+                e.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>

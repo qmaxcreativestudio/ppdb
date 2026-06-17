@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Pendaftar - Admin PPDB</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <div id="headerContainer"></div>
+    <div class="container-fluid">
+        <div class="row">
+            <div id="sidebarContainer"></div>
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center mb-4">
+                    <div>
+                        <h1 class="h3 fw-bold text-dark mb-1">Data Pendaftar</h1>
+                        <p class="text-muted small mb-0">Kelola verifikasi berkas dan penentuan hasil seleksi</p>
+                    </div>
+                </div>
+
+                <div id="alertBox"></div>
+
+                <div class="card border-0 shadow-sm rounded-4 mb-4">
+                    <div class="card-header bg-white p-4 border-bottom-0 d-flex justify-content-between align-items-center">
+                        <h6 class="fw-bold mb-0 text-dark"><i class="fas fa-list text-primary me-2"></i>Daftar Calon Peserta Didik</h6>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light text-muted small">
+                                    <tr>
+                                        <th class="ps-4 fw-medium" width="5%">No</th>
+                                        <th class="fw-medium">Nama Lengkap</th>
+                                        <th class="fw-medium">NISN</th>
+                                        <th class="fw-medium">Kontak</th>
+                                        <th class="fw-medium">Tgl. Daftar</th>
+                                        <th class="fw-medium">Status Berkas</th>
+                                        <th class="fw-medium">Hasil Seleksi</th>
+                                        <th class="pe-4 fw-medium text-center" width="12%">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tableBody">
+                                    <tr><td colspan="8" class="text-center py-5 text-muted"><i class="fas fa-spinner fa-spin me-2"></i>Memuat data...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/app.js?v=1781421393"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const user = await checkAuth('admin');
+            if (!user) return;
+            document.getElementById('headerContainer').outerHTML = renderHeader(user, 'Data Pendaftar');
+            document.getElementById('sidebarContainer').outerHTML = renderSidebarAdmin('pendaftar.html');
+            loadData();
+        });
+
+        async function loadData() {
+            const res = await apiGet('admin.php', 'get_pendaftar');
+            let h = '';
+            if (res.success && res.data.length > 0) {
+                res.data.forEach((r, i) => {
+                    let sb = r.status_verifikasi || 'Belum Upload';
+                    let badgeBerkas = sb === 'Terverifikasi' ? 'bg-success' : (sb === 'Ditolak' ? 'bg-danger' : (sb === 'Menunggu' ? 'bg-warning' : 'bg-secondary'));
+
+                    let ss = r.status_seleksi || 'Belum Ditentukan';
+                    let badgeSeleksi = ss === 'Lulus' ? 'bg-success' : (ss === 'Tidak Lulus' ? 'bg-danger' : (ss === 'Menunggu' ? 'bg-warning' : 'bg-secondary'));
+                    let textSeleksi = ss === 'Lulus' ? 'Diterima' : (ss === 'Tidak Lulus' ? 'Tidak Diterima' : (ss === 'Menunggu' ? 'Menunggu' : 'Belum Ditentukan'));
+
+                    h += `<tr>
+                        <td class="ps-4 text-muted">${i+1}</td>
+                        <td class="fw-semibold text-dark">${r.nama_lengkap}</td>
+                        <td class="text-muted small">${r.nisn || '-'}</td>
+                        <td class="text-muted small">${r.email}</td>
+                        <td class="text-muted small">${r.created_at.split(' ')[0]}</td>
+                        <td><span class="badge ${badgeBerkas} px-3 py-2">${sb}</span></td>
+                        <td><span class="badge ${badgeSeleksi} px-3 py-2">${textSeleksi}</span></td>
+                        <td class="pe-4 text-center">
+                            <div class="d-flex justify-content-center gap-2">
+                                <a href="pendaftar_detail.html?id=${r.id_pendaftar}" class="btn btn-sm btn-primary rounded-pill shadow-sm px-3" title="Kelola & Detail"><i class="fas fa-tasks me-1"></i> Kelola</a>
+                                <button onclick="deletePendaftar(${r.id_pendaftar})" class="btn btn-sm btn-outline-danger rounded-circle shadow-sm" style="width: 32px; height: 32px; padding: 0;" title="Hapus Data"><i class="fas fa-trash-alt"></i></button>
+                            </div>
+                        </td>
+                    </tr>`;
+                });
+            } else {
+                h = `<tr><td colspan="8" class="text-center py-5 text-muted"><i class="fas fa-inbox fs-3 d-block mb-3 opacity-50"></i>Belum ada data pendaftar.</td></tr>`;
+            }
+            document.getElementById('tableBody').innerHTML = h;
+        }
+
+        async function deletePendaftar(id) {
+            if (confirm('Yakin ingin menghapus seluruh data siswa ini secara permanen?')) {
+                const res = await apiCall('admin.php', 'delete_pendaftar', { id });
+                if (res.success) {
+                    document.getElementById('alertBox').innerHTML = renderAlert('Data berhasil dihapus secara permanen.', 'success');
+                    loadData();
+                } else {
+                    document.getElementById('alertBox').innerHTML = renderAlert(res.message, 'danger');
+                }
+            }
+        }
+    </script>
+</body>
+</html>

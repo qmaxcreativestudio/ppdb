@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPDB Online SDN CIPEUNDEUY 01</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top py-3">
+        <div class="container-xl">
+            <a class="navbar-brand text-primary fw-bold fs-4" href="index.html">
+                <i class="fas fa-school me-2 text-primary"></i>PPDB SDN CIPEUNDEUY 01
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+                        <a class="btn btn-outline-primary w-100 rounded-pill px-4" href="auth/login.html">Masuk</a>
+                    </li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <a class="btn btn-primary w-100 rounded-pill px-4 shadow-sm" href="auth/register.html">Daftar Sekarang</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="hero-section d-flex align-items-center">
+        <div class="container text-center fade-in-up">
+            <span class="badge bg-light text-primary mb-3 px-3 py-2 rounded-pill shadow-sm" style="font-size: 0.9rem;">
+                <i class="fas fa-star text-warning me-1"></i> Tahun Ajaran 2026/2027
+            </span>
+            <h1 class="display-4 fw-bold mb-3 text-white" style="text-shadow: 0 4px 12px rgba(0,0,0,0.1);">Penerimaan Peserta Didik Baru</h1>
+            <h2 class="h3 mb-4 text-white-50">SDN CIPEUNDEUY 01</h2>
+            <p class="lead mb-5 mx-auto text-white opacity-75" style="max-width: 700px; font-weight: 300;">Selamat datang di sistem pendaftaran online SDN CIPEUNDEUY 01. Proses pendaftaran kini lebih mudah, cepat, dan transparan melalui portal digital kami.</p>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a href="auth/register.html" class="btn btn-light btn-lg text-primary fw-bold px-5 rounded-pill shadow">Mulai Mendaftar</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Section -->
+    <section id="tentang" class="py-5" style="background-color: var(--bg-main);">
+        <div class="container py-4">
+            <div class="row text-center mb-5 fade-in-up delay-1">
+                <div class="col-12">
+                    <h2 class="fw-bold text-dark mb-2">Langkah Pendaftaran</h2>
+                    <div class="mx-auto bg-primary rounded-pill mb-3" style="width: 60px; height: 4px;"></div>
+                    <p class="text-muted">Ikuti panduan berikut untuk melakukan pendaftaran secara online dengan benar</p>
+                </div>
+            </div>
+            
+            <div class="row g-4 text-center">
+                <div class="col-md-6 col-lg-3 fade-in-up delay-1">
+                    <div class="card h-100 py-5 px-3 stat-card">
+                        <div class="display-5 text-primary mb-4">
+                            <div class="mx-auto bg-primary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                        </div>
+                        <h4 class="h5 fw-bold text-dark">1. Buat Akun</h4>
+                        <p class="text-muted small mt-2">Registrasi dengan mengisi nama, email aktif, dan password Anda.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3 fade-in-up delay-2">
+                    <div class="card h-100 py-5 px-3 stat-card">
+                        <div class="display-5 text-primary mb-4">
+                            <div class="mx-auto bg-primary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                                <i class="fas fa-file-signature"></i>
+                            </div>
+                        </div>
+                        <h4 class="h5 fw-bold text-dark">2. Isi Formulir</h4>
+                        <p class="text-muted small mt-2">Lengkapi biodata siswa, data orang tua, dan alamat lengkap secara akurat.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3 fade-in-up delay-3">
+                    <div class="card h-100 py-5 px-3 stat-card">
+                        <div class="display-5 text-primary mb-4">
+                            <div class="mx-auto bg-primary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                        </div>
+                        <h4 class="h5 fw-bold text-dark">3. Upload Berkas</h4>
+                        <p class="text-muted small mt-2">Unggah scan dokumen persyaratan asli seperti KK, Akta Lahir, dan Pas Foto.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3 fade-in-up delay-3">
+                    <div class="card h-100 py-5 px-3 stat-card">
+                        <div class="display-5 text-primary mb-4">
+                            <div class="mx-auto bg-primary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                                <i class="fas fa-tasks"></i>
+                            </div>
+                        </div>
+                        <h4 class="h5 fw-bold text-dark">4. Pantau Hasil</h4>
+                        <p class="text-muted small mt-2">Login ke dashboard untuk mengecek status verifikasi dan hasil kelulusan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-auto">
+        <div class="container text-center">
+            <p class="mb-2 text-white-50">&copy; 2024 PPDB Online SDN CIPEUNDEUY 01. All rights reserved.</p>
+            <a href="auth/login_admin.html" class="text-white-50 text-decoration-none small opacity-50 hover-opacity-100 transition"><i class="fas fa-lock me-1"></i> Admin Portal</a>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

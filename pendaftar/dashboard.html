@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Pendaftar - PPDB</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+    <div id="headerContainer"></div>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div id="sidebarContainer"></div>
+
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center mb-4">
+                    <div>
+                        <h1 class="h3 fw-bold text-dark mb-1">Dashboard Pendaftar</h1>
+                        <p class="text-muted small mb-0">Pantau progres pendaftaran PPDB Anda langkah demi langkah.</p>
+                    </div>
+                </div>
+
+                <!-- Hero / Welcome Banner -->
+                <div class="card border-0 rounded-4 overflow-hidden shadow-sm mb-5" style="background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: white;">
+                    <div class="card-body p-4 p-md-5 position-relative z-1">
+                        <div class="position-absolute top-50 end-0 translate-middle-y me-5 opacity-10 d-none d-md-block">
+                            <i class="fas fa-graduation-cap" style="font-size: 8rem;"></i>
+                        </div>
+                        <h3 class="fw-bold mb-3" id="welcomeText">Selamat Datang!</h3>
+                        <p class="mb-4 fs-6 opacity-75" style="max-width: 600px;">
+                            Selamat datang di portal Penerimaan Peserta Didik Baru (PPDB) SDN CIPEUNDEUY 01. Silakan selesaikan setiap tahapan pendaftaran di bawah ini untuk berpartisipasi dalam proses seleksi.
+                        </p>
+                        <div id="heroActionBtn">
+                            <div class="text-white opacity-50"><i class="fas fa-spinner fa-spin me-2"></i>Memuat...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Stepper -->
+                <div class="card border-0 shadow-sm rounded-4 mb-5">
+                    <div class="card-body p-4 p-md-5">
+                        <h5 class="fw-bold text-dark mb-4 text-center">Progres Pendaftaran Anda</h5>
+                        
+                        <div class="position-relative mt-5 mb-4" id="stepperContainer">
+                            <div class="text-center text-muted"><i class="fas fa-spinner fa-spin me-2"></i>Memuat tahapan...</div>
+                        </div>
+                        
+                        <div id="stepDetailCard" class="mt-5"></div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/app.js?v=1781421393"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const user = await checkAuth('pendaftar');
+            if (!user) return;
+
+            document.getElementById('headerContainer').outerHTML = renderHeader(user, 'Dashboard Pendaftar');
+            document.getElementById('sidebarContainer').outerHTML = renderSidebarPendaftar('dashboard.html');
+            document.getElementById('welcomeText').innerHTML = `Halo, <span class="text-warning">${user.nama}</span>!`;
+
+            const res = await apiGet('pendaftar.php', 'dashboard_stats');
+            if (res.success) {
+                
+                // Determine Current Step
+                // Step 1: Formulir (Belum / Selesai)
+                // Step 2: Upload Berkas (Belum / Menunggu / Terverifikasi / Ditolak)
+                // Step 3: Pengumuman (Menunggu / Lulus / Tidak Lulus)
+                
+                let step = 1;
+                let step1Status = res.pendaftar ? 'completed' : 'active';
+                let step2Status = 'pending';
+                let step3Status = 'pending';
+                
+                if (res.pendaftar) {
+                    if (res.status_berkas === 'Belum Upload') {
+                        step = 2;
+                        step2Status = 'active';
+                    } else if (res.status_berkas === 'Ditolak') {
+                        step = 2;
+                        step2Status = 'error';
+                    } else if (res.status_berkas === 'Menunggu') {
+                        step = 2;
+                        step2Status = 'waiting';
+                    } else if (res.status_berkas === 'Terverifikasi') {
+                        step2Status = 'completed';
+                        step = 3;
+                        step3Status = (res.status_seleksi === 'Menunggu') ? 'waiting' : 'completed';
+                    }
+                }
+
+                // Render Hero Button
+                let heroBtnHtml = '';
+                if (step1Status === 'active') {
+                    heroBtnHtml = `<a href="formulir.html" class="btn btn-light text-primary fw-bold rounded-pill px-4 shadow-sm">Mulai Isi Formulir <i class="fas fa-arrow-right ms-2"></i></a>`;
+                } else if (step2Status === 'active' || step2Status === 'error') {
+                    heroBtnHtml = `<a href="upload.html" class="btn btn-light text-primary fw-bold rounded-pill px-4 shadow-sm">Lanjut Upload Berkas <i class="fas fa-upload ms-2"></i></a>`;
+                } else if (step3Status === 'waiting' || step3Status === 'completed') {
+                    heroBtnHtml = `<a href="pengumuman.html" class="btn btn-light text-primary fw-bold rounded-pill px-4 shadow-sm">Cek Pengumuman <i class="fas fa-bullhorn ms-2"></i></a>`;
+                }
+                document.getElementById('heroActionBtn').innerHTML = heroBtnHtml;
+
+                // Render Stepper UI
+                const getStepStyle = (status) => {
+                    if (status === 'completed') return 'bg-success text-white border-success';
+                    if (status === 'active') return 'bg-primary text-white border-primary shadow';
+                    if (status === 'waiting') return 'bg-info text-white border-info shadow-sm';
+                    if (status === 'error') return 'bg-danger text-white border-danger shadow-sm';
+                    return 'bg-light text-muted border-secondary border-opacity-25';
+                };
+                const getIcon = (status, defaultIcon) => {
+                    if (status === 'completed') return '<i class="fas fa-check"></i>';
+                    if (status === 'waiting') return '<i class="fas fa-clock"></i>';
+                    if (status === 'error') return '<i class="fas fa-times"></i>';
+                    return `<i class="fas ${defaultIcon}"></i>`;
+                };
+
+                let line1Color = (step1Status === 'completed') ? 'bg-success' : 'bg-secondary bg-opacity-25';
+                let line2Color = (step2Status === 'completed') ? 'bg-success' : 'bg-secondary bg-opacity-25';
+
+                document.getElementById('stepperContainer').innerHTML = `
+                    <div class="progress position-absolute top-50 start-50 translate-middle" style="width: 66%; height: 4px; z-index: 0;">
+                        <div class="progress-bar ${line1Color}" style="width: 50%;"></div>
+                        <div class="progress-bar ${line2Color}" style="width: 50%;"></div>
+                    </div>
+                    <div class="d-flex justify-content-between position-relative z-1 w-100">
+                        <div class="text-center" style="flex: 1;">
+                            <div class="rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2 border border-3 ${getStepStyle(step1Status)}" style="width: 45px; height: 45px; font-size: 1.1rem; transition: all 0.3s; background-color: white;">
+                                ${getIcon(step1Status, 'fa-edit')}
+                            </div>
+                            <span class="d-none d-sm-block small fw-bold ${step1Status !== 'pending' ? 'text-dark' : 'text-muted'}">Isi Formulir</span>
+                            <span class="d-block d-sm-none fw-bold ${step1Status !== 'pending' ? 'text-dark' : 'text-muted'}" style="font-size: 0.7rem;">Formulir</span>
+                        </div>
+                        <div class="text-center" style="flex: 1;">
+                            <div class="rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2 border border-3 ${getStepStyle(step2Status)}" style="width: 45px; height: 45px; font-size: 1.1rem; transition: all 0.3s; background-color: white;">
+                                ${getIcon(step2Status, 'fa-upload')}
+                            </div>
+                            <span class="d-none d-sm-block small fw-bold ${step2Status !== 'pending' ? 'text-dark' : 'text-muted'}">Upload Berkas</span>
+                            <span class="d-block d-sm-none fw-bold ${step2Status !== 'pending' ? 'text-dark' : 'text-muted'}" style="font-size: 0.7rem;">Berkas</span>
+                        </div>
+                        <div class="text-center" style="flex: 1;">
+                            <div class="rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2 border border-3 ${getStepStyle(step3Status)}" style="width: 45px; height: 45px; font-size: 1.1rem; transition: all 0.3s; background-color: white;">
+                                ${getIcon(step3Status, 'fa-bullhorn')}
+                            </div>
+                            <span class="d-none d-sm-block small fw-bold ${step3Status !== 'pending' ? 'text-dark' : 'text-muted'}">Pengumuman</span>
+                            <span class="d-block d-sm-none fw-bold ${step3Status !== 'pending' ? 'text-dark' : 'text-muted'}" style="font-size: 0.7rem;">Pengumuman</span>
+                        </div>
+                    </div>
+                `;
+
+                // Render Detail Card based on step
+                let detailHtml = '';
+                if (step1Status === 'active') {
+                    detailHtml = `
+                        <div class="alert alert-warning border-0 border-start border-4 border-warning shadow-sm rounded-3">
+                            <div class="d-flex">
+                                <div class="me-3 fs-3 text-warning"><i class="fas fa-exclamation-circle"></i></div>
+                                <div>
+                                    <h5 class="alert-heading fw-bold mb-1">Tahap 1: Isi Formulir Biodata</h5>
+                                    <p class="mb-2 text-dark">Anda belum melengkapi formulir pendaftaran. Formulir ini wajib diisi dengan data yang sebenar-benarnya sebelum Anda dapat mengunggah berkas persyaratan.</p>
+                                    <a href="formulir.html" class="btn btn-sm btn-warning fw-bold rounded-pill px-3 shadow-sm">Isi Formulir Sekarang</a>
+                                </div>
+                            </div>
+                        </div>`;
+                } else if (step2Status === 'active') {
+                    detailHtml = `
+                        <div class="alert alert-info border-0 border-start border-4 border-info shadow-sm rounded-3">
+                            <div class="d-flex">
+                                <div class="me-3 fs-3 text-info"><i class="fas fa-file-upload"></i></div>
+                                <div>
+                                    <h5 class="alert-heading fw-bold mb-1">Tahap 2: Unggah Berkas Persyaratan</h5>
+                                    <p class="mb-2 text-dark">Formulir Anda telah tersimpan. Langkah selanjutnya adalah mengunggah dokumen persyaratan berupa <strong>Akta Kelahiran</strong>, <strong>Kartu Keluarga</strong>, dan <strong>Pas Foto</strong>.</p>
+                                    <a href="upload.html" class="btn btn-sm btn-info text-white fw-bold rounded-pill px-3 shadow-sm">Upload Berkas</a>
+                                </div>
+                            </div>
+                        </div>`;
+                } else if (step2Status === 'error') {
+                    detailHtml = `
+                        <div class="alert alert-danger border-0 border-start border-4 border-danger shadow-sm rounded-3">
+                            <div class="d-flex">
+                                <div class="me-3 fs-3 text-danger"><i class="fas fa-times-circle"></i></div>
+                                <div>
+                                    <h5 class="alert-heading fw-bold mb-1">Berkas Ditolak / Perlu Perbaikan</h5>
+                                    <p class="mb-2 text-dark">Dokumen yang Anda unggah ditolak oleh Panitia. Silakan cek detail penolakan dan hubungi admin untuk perbaikan.</p>
+                                    <a href="upload.html" class="btn btn-sm btn-danger fw-bold rounded-pill px-3 shadow-sm">Lihat Catatan</a>
+                                </div>
+                            </div>
+                        </div>`;
+                } else if (step2Status === 'waiting') {
+                    detailHtml = `
+                        <div class="alert alert-primary border-0 border-start border-4 border-primary shadow-sm rounded-3 bg-primary bg-opacity-10">
+                            <div class="d-flex align-items-center">
+                                <div class="me-3 fs-3 text-primary"><i class="fas fa-user-clock"></i></div>
+                                <div>
+                                    <h5 class="alert-heading fw-bold mb-1">Verifikasi Berkas Sedang Berlangsung</h5>
+                                    <p class="mb-0 text-dark">Berkas Anda telah berhasil diunggah dan sedang dalam proses pengecekan oleh admin PPDB. Silakan tunggu hingga status berubah menjadi <strong>Terverifikasi</strong>.</p>
+                                </div>
+                            </div>
+                        </div>`;
+                } else if (step3Status === 'waiting') {
+                    detailHtml = `
+                        <div class="alert alert-success border-0 border-start border-4 border-success shadow-sm rounded-3">
+                            <div class="d-flex align-items-center">
+                                <div class="me-3 fs-3 text-success"><i class="fas fa-check-double"></i></div>
+                                <div>
+                                    <h5 class="alert-heading fw-bold mb-1">Berkas Terverifikasi! Menunggu Pengumuman</h5>
+                                    <p class="mb-0 text-dark">Seluruh dokumen persyaratan Anda dinyatakan valid dan lengkap. Saat ini Anda sedang dalam proses seleksi. Pantau terus menu <strong>Pengumuman</strong> untuk melihat hasil akhir.</p>
+                                </div>
+                            </div>
+                        </div>`;
+                } else if (step3Status === 'completed') {
+                    let st = res.status_seleksi;
+                    let color = st === 'Lulus' ? 'success' : 'danger';
+                    let icon = st === 'Lulus' ? 'fa-trophy' : 'fa-info-circle';
+                    let msg = st === 'Lulus' ? 'Selamat! Anda dinyatakan Lulus Seleksi. Silakan cek prosedur daftar ulang di halaman Pengumuman.' : 'Mohon Maaf, Anda dinyatakan Tidak Lulus Seleksi. Tetap semangat!';
+                    detailHtml = `
+                        <div class="alert alert-${color} border-0 border-start border-4 border-${color} shadow-sm rounded-3">
+                            <div class="d-flex align-items-center">
+                                <div class="me-3 fs-3 text-${color}"><i class="fas ${icon}"></i></div>
+                                <div>
+                                    <h5 class="alert-heading fw-bold mb-1">Pengumuman Kelulusan Telah Terbit</h5>
+                                    <p class="mb-2 text-dark">${msg}</p>
+                                    <a href="pengumuman.html" class="btn btn-sm btn-${color} fw-bold rounded-pill px-3 shadow-sm">Lihat Pengumuman Lengkap</a>
+                                </div>
+                            </div>
+                        </div>`;
+                }
+
+                document.getElementById('stepDetailCard').innerHTML = detailHtml;
+
+            }
+        });
+    </script>
+</body>
+</html>
